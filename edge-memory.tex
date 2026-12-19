@@ -1,0 +1,1218 @@
+% The bibliography is embedded. Keep figures/figures.pdf alongside this source.
+% Compile twice with pdflatex edge-memory.tex.
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,graphicx}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Velocity history and finite edge data in the critical thin-film equation},
+  pdfauthor={Haibo Lu},
+  pdfsubject={A prescribed receding edge on a finite moving interval},
+  pdfkeywords={thin-film equation, contact line, cubic mobility, velocity history}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\Bi}{Bi}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\block}[1]{\par\noindent\textbf{#1.}\enspace}
+\providecommand{\NoCaseChange}[1]{#1}
+
+\title[Velocity history in the critical thin-film equation]
+ {Velocity history and finite edge data\\
+ in the critical thin-film equation}
+\author[Haibo Lu]{Haibo Lu\\
+ \normalfont\itshape\NoCaseChange{Shanghai Institute of Technology}}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Can finitely many measurements at a receding contact line determine
+the shape of a thin film? We study the equation with cubic mobility
+on a finite interval translating with its dry edge. The initial film
+is a unit-speed travelling wave $H$. Fix $0<T<\tau<\infty$. We vary
+the prescribed speed only before $T$ and continue at unit speed.
+For $T\le t\le\tau$ we measure the correction to $H$ by the limit of
+$(h^3-H^3)/(3z^3)$ as the distance $z$ from the edge tends to zero,
+where $h$ is the evolving height. Given a finite set of sampling times
+in $[T,\tau)$ and any other time in that interval, we construct two
+smooth positive speeds arbitrarily close to one. The displacements
+agree at $T$, yet the films differ at $T$. Both readings vanish at
+every sample and take opposite nonzero values at the additional time.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A liquid film recedes along a solid surface. Suppose we know its initial
+shape and how far its edge has travelled by time $T$. The edge has been
+moving at unit speed for some time and will continue to do so. How much
+of the earlier motion can still be detected in the film?
+
+For the small perturbations studied here, uniqueness implies that
+the full height profile at $T$ determines every later measurement
+at the edge. Can we predict the next reading from observations at
+the edge alone? In our model, the prescribed speed already fixes
+the leading behavior of the height near the edge. Suppose we also
+know the first correction at $T$ and at several later times. For
+any proposed time of the next measurement, we construct two films
+that agree exactly in all these data and give different readings at
+that time.
+
+\block{Prescribing the motion}
+Let $x$ denote position along the surface. The film lies to the right
+of the contact line $x=s(t)$, so positive speed means recession.
+We set $s(0)=0$, prescribe $\dot s(t)=v(t)=1+u(t)>0$ and measure
+distance from the edge by $z=x-s(t)$. We follow the film of height
+$h(t,z)$ on the interval $(s(t),s(t)+R)$ in Figure~\ref{fig:interval}.
+The input $v$ moves both ends.
+
+In the long-wave approximation with surface tension and no slip, the
+mobility is the cube of the height \cite[\S1]{KRV}. In scaled units
+the laboratory flux, written in the moving coordinate, is $j=h^3h_{zzz}$.
+The flux past a section travelling at speed $v$ is $q=j-vh$.
+With $H$ the initial height, we impose
+\begin{gather}
+ h_t+q_z=0,\qquad q=h^3 h_{zzz}-v h,\qquad 0<z<R,
+ \label{eq:film}\\
+ h(t,0)=q(t,0)=q(t,R)=0,\qquad h_z(t,R)=H'(R).
+ \label{eq:data}
+\end{gather}
+The left edge is dry. The right end cuts the film at positive height,
+where we fix the slope. The laboratory flux there is $v h(t,R)$.
+For $0<z\le R$, conservation of liquid gives
+\[
+ \frac{\mathrm d}{\mathrm dt}\int_0^z h(t,r)\dd r=-q(t,z).
+\]
+At $z=R$ the right side vanishes, so the total mass is constant.
+At an interior section the flux can redistribute liquid. We ask how
+much the edge reveals about the distribution of this fixed mass.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=1,width=\linewidth]{figures/figures.pdf}
+\caption{The moving interval (schematic). Both ends travel at speed
+$v(t)$ and have zero relative flux.}
+\label{fig:interval}
+\end{figure}
+
+\block{The reference film}
+With $v=1$, a stationary profile in the moving coordinate has $q=0$,
+so its positive part satisfies $H^2H'''=1$. We take such a profile as
+our common initial film $h(0,z)=H(z)$. In terms of the Airy functions
+$\Ai$ and $\Bi$, we set
+\begin{equation}\label{eq:profile}
+ z(\xi)=\pi\frac{\Ai(\xi)}{\Bi(\xi)},\qquad
+ H(z(\xi))=2^{-1/3}\Bi(\xi)^{-2},\qquad 1\le\xi<\infty .
+\end{equation}
+Here $R=z(1)$ and $H(0)=0$. Section~\ref{sec:profile} verifies the
+profile equation. If $u=0$ throughout, we have $s(t)=t$ and $h(t,z)=H(z)$.
+
+\block{What the edge records}
+For a prescribed receding speed the formal leading term is
+\cite[\S3.3]{KV}
+\[
+ h(t,z)\sim z\bigl(3v(t)L\bigr)^{1/3},
+ \qquad L=\log(1/z),\qquad z\downarrow0 .
+\]
+Proposition~\ref{prop:solution} verifies this asymptotic for our
+solutions. The secant slope $h(t,z)/z$ diverges at the dry edge.
+Its cube divided by $3L$ tends to $v(t)$, which we already know.
+
+We vary the speed only within an interval $I\Subset(0,T)$ and follow
+the film up to a fixed time $\tau>T$. On $[T,\tau]$ the speed is one,
+so $h^3/(3z^3)$ and $H^3/(3z^3)$ both grow like $L$. We call the
+limit of their signed difference the \emph{edge intercept} and write
+\begin{equation}\label{eq:theta}
+ \Theta_u(t)=\lim_{z\downarrow0}\frac{h(t,z)^3-H(z)^3}{3z^3}.
+\end{equation}
+Since $h/H\to1$ and $H\sim z(3L)^{1/3}$, factoring
+$h^3-H^3$ shows that \eqref{eq:theta} with a finite limit is
+equivalent to
+\[
+ h(t,z)-H(z)=\frac{z}{(3L)^{2/3}}\bigl(\Theta_u(t)+o(1)\bigr).
+\]
+A zero reading means agreement with $H$ through this order at the
+edge. A simultaneous change of scale in height and distance,
+$H(z)\mapsto e^\beta H(e^{-\beta}z)$, preserves the leading term
+and shifts the intercept by $\beta$ (Section~\ref{sec:profile},
+Figure~\ref{fig:scale}). For the evolving films, the existence of
+the limit requires more than the leading asymptotic. We prove it
+in Proposition~\ref{prop:trace}.
+
+\block{Main result}
+We compare histories with zero net displacement relative to the
+reference motion. The set $D$ lists the delays after $T$ at which
+both readings must vanish. We choose one more delay $d_*$ in advance
+at which the readings must differ.
+
+\begin{theorem}\label{thm:main}
+Fix $T>0$, a nonempty open interval $I\Subset(0,T)$, a finite set
+$D\subset[0,\infty)$ and $d_*\in[0,\infty)\setminus D$.
+Choose $\tau>T+\max(D\cup\{d_*\})$. There are $c,\varepsilon_0>0$
+such that for $0<\varepsilon<\varepsilon_0$ there exist real
+$u_\pm\in C_c^\infty(I)$ with
+\begin{equation}\label{eq:motion}
+ 1+u_\pm>0,\qquad \int_0^T u_\pm(t)\dd t=0 .
+\end{equation}
+Their supports lie in a fixed compact subset of $I$ and $u_\pm\to0$
+in every $C^k$ norm as $\varepsilon\downarrow0$.
+For these speeds there exist solutions $h_\pm$ of
+\eqref{eq:film}--\eqref{eq:data} on $[0,\tau]$ with common initial
+film \eqref{eq:profile} and $h_\pm\ge H/2$. Their intercepts exist
+on $[T,\tau]$, and we have
+\begin{align}
+ \Theta_{u_+}(T+d)&=\Theta_{u_-}(T+d)=0 &&(d\in D),\label{eq:agree}\\
+ \Theta_{u_\pm}(T+d_*)&=\pm\varepsilon,\qquad
+ \norm{h_+(T)-h_-(T)}_{L^2(0,R)}\ge c\varepsilon .\label{eq:differ}
+\end{align}
+Here $h_\pm\in C^1([0,\tau],H^1(0,R))\cap C([0,\tau],H^5(a,R))$
+for every $0<a<R$, and the relative fluxes belong to
+$C([0,\tau],H^2(0,R))$.
+\end{theorem}
+
+By \eqref{eq:motion}, $s_\pm(t)=t$ once the interval $I$ has ended.
+Take $D=\{0,d\}$ with $0<d<d_*$ as in Figure~\ref{fig:record}.
+At $T$ and $T+d$ both readings agree with those of the undisturbed
+wave. At $T+d_*$ they have opposite signs. The films must already
+have differed at $T$, since equal films there would have identical
+continuations by Proposition~\ref{prop:solution}.
+
+What can differ at $T$ in this example? The two films occupy the
+same interval $(T,T+R)$, have the same mass and satisfy
+$h_+(T,z)-h_-(T,z)=o(zL^{-2/3})$ at the edge. Yet by
+\eqref{eq:differ} their $L^2$ distance is at least $c\varepsilon$.
+Since the height difference integrates to zero, each film is thicker
+than the other somewhere in the interval.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=2,width=\linewidth]{figures/figures.pdf}
+\caption{Prescribed readings (schematic). The disk and square
+coincide at $T$ and $T+d$ but separate at $T+d_*$.}
+\label{fig:record}
+\end{figure}
+
+The extra time can also precede some or all of the matched times,
+and $D$ may be empty. The constants may depend on the chosen times.
+For a fixed speed we prove uniqueness only near the reference film
+in the class of Definition~\ref{def:class}, where we control the
+integrated height after subtracting the change in its leading term.
+
+\block{Why the sampling times matter}
+A pair of different histories with identical readings would leave open
+the possibility that both end in the same film. We need to vary an
+additional reading while holding all the given data fixed. The key
+is how each observation weights the earlier speeds.
+
+Consider $v=1+\delta\eta$ with $\eta\in C_c^\infty(I)$.
+At first order, the same kernel $g$ describes the response of every
+reading (Proposition~\ref{prop:kernel}). The derivatives at $\delta=0$
+of the displacement and the intercept at $t_j\in[T,\tau)$ are,
+respectively,
+\[
+ \int_I \eta(r)\dd r
+ \qquad\text{and}\qquad
+ \int_I g(t_j-r)\eta(r)\dd r .
+\]
+Displacement weights each time equally. A reading at $t_j$ weights
+the same change in speed according to the elapsed time $t_j-r$.
+For any finite list of distinct $t_j$ we prove that the functions
+$1$ and $r\mapsto g(t_j-r)$ are linearly independent on $I$.
+
+All the observed lags satisfy $t_j-r\ge T-\sup I>0$.
+Suppose a linear relation held on $I$. Since $g$ is real analytic
+at positive lags, the relation would extend to $r<\min_j t_j$.
+An antiderivative of $g$ diverges logarithmically at zero, so only
+the translate for the earliest time is unbounded at this endpoint.
+Its coefficient must vanish. We repeat the argument with the
+remaining times.
+
+For the delays in $D\cup\{d_*\}$ we can therefore choose $|D|+2$
+smooth speed perturbations on which these first variations form an
+invertible matrix. On their span the nonlinear map from speed
+perturbations to displacement change and intercepts is locally
+invertible (Proposition~\ref{prop:inverse}). Hence we can vary the
+extra reading while keeping the displacement and every specified
+reading fixed exactly.
+
+\block{Relation to previous work}
+On a half-line the formal no-slip expansion of Kn\"upfer and
+Vel\'azquez \cite[regime~(b) and \S3.3]{KV} is locally consistent with
+a prescribed smooth path $s(t)$ with $\dot s>0$. They leave open whether
+distinct such paths can arise from the same initial film.
+For a time-independent microscopic contact angle
+$\theta_\epsilon\sim\gamma|\log\epsilon|^{1/3}$ with fixed $\gamma>0$,
+their formal matching as the slip parameter $\epsilon\downarrow0$
+gives the constant speed $\dot s=\gamma^3/3$
+\cite[HTML (9), PDF (7), \S4.3]{KV}. In \eqref{eq:film} we prescribe
+a variable speed $v(t)$.
+
+The formal linearization in \cite[\S3.3]{KV} has a mode $zL^{-2/3}$. In
+\cite[\S4.4, HTML (128), PDF (71)]{KV} they assume an expansion of
+the full height beginning with
+\[
+ a(t)zL^{1/3}+b(t)zL^{-2/3},\qquad a(t)^3=3v(t).
+\]
+By formal substitution and termwise differentiation they express
+the next coefficient in terms of $a$ and $b$. This calculation does
+not determine $b(t)$ from the initial film and the speed history.
+At unit speed, if $b(t)$ and $b_H$ denote the coefficients of
+$zL^{-2/3}$ in $h(t,\cdot)$ and $H$, respectively, then \eqref{eq:theta}
+gives
+\[
+ \Theta_u(t)=3^{2/3}\bigl(b(t)-b_H\bigr),\qquad T\le t\le\tau .
+\]
+Thus \eqref{eq:agree} means agreement with $b_H$. Our prescribed
+speed moves both ends of a finite interval, including the cut at
+positive height. We construct the films, prove that the relative
+coefficient exists by estimating $h-H$ directly, and compute its
+first variation at $u=0$.
+
+On the half-line, \cite[Proposition~2.6]{KV} gives finite renormalized
+dissipation for regular solutions with a positive locally $C^1$ speed,
+an edge expansion with derivative bounds and finite dissipation
+away from the edge.
+
+For a mobility $h^n$, the no-slip exponent $n=3$ is critical for
+contact-line motion \cite[\S1]{KRV}. Gnann and Wisse
+\cite[(1.1), Theorem~2.3 and \S2.3.4]{GW} impose zero contact angle
+(perfect wetting) and recover the contact-line speed from the solution.
+Their small-data existence and stability theorem requires
+$n\in(1,3)\setminus\{3/2\}$ and suitable coercivity and weight conditions.
+
+The distinction between prescribed motion and a free contact line
+matters at $n=3$. On a fixed interval, Kn\"upfer, Roodenburg and
+Vel\'azquez \cite[Definition~2.6 and Theorem~2.7]{KRV} prove constancy
+of the support and conservation of mass on each of its components for
+$n\ge3$. Their theorem concerns limits of specified positive precursor
+films with nonnegative $H^1$ limiting initial data supported strictly
+inside the interval. For our reference wave $j=H$, so the dissipation
+density $j^2/H^3=1/H$ has a divergent integral at the edge, since
+$H\sim z(3L)^{1/3}$. Our perturbed films also have infinite action
+(proof of Proposition~\ref{prop:solution}), as does the critical
+travelling wave in \cite[Remark~2.9]{KRV}. We prescribe $s$ throughout
+and obtain no law for selecting it.
+
+Memory also occurs in models with slip. Perrin, Belardinelli,
+Sbragaglia and Andreotti \cite[Fig.~1, (2), (4)--(5), (35)]{PBSA}
+relate a force perturbation to contact-line displacement in a linear
+response calculation for a plate moving through a bath. They propose an
+evolution with memory kernels. Our input is the speed itself, and we
+match a coefficient of the nonlinear height profile at zero thickness.
+
+\block{Organization}
+We work with the excess mass between the edge and a point $z$.
+The linearized equation has a singular input proportional to $uH$.
+After the endpoint estimate of Section~\ref{sec:linear}, we remove the
+change in the leading profile and solve for the remainder in
+Section~\ref{sec:nonlinear}. Two successive estimates give the
+intercept and its derivative in Section~\ref{sec:trace}.
+Section~\ref{sec:response} identifies the kernel $g$ and proves the
+logarithmic divergence of its antiderivative.
+Section~\ref{sec:matching} proves Theorem~\ref{thm:main} and treats
+general continuous observations.
+
+\block{Conventions and notation}
+Primes denote spatial derivatives in $z$ and dots denote time
+derivatives. For small $x>0$ write $L_x=\log(1/x)$, $K_x=(3L_x)^{1/3}$
+and $K=K_z$. We use $z_0$ for a fixed sufficiently small point of
+$(0,R)$. We write $A\lesssim B$ for $A\le C B$ with a constant
+independent of the small variables under consideration.
+We use complex spaces for analytic dependence and real data for the
+film. Inner products are linear in the first variable.
+
+\section{The integrated equation and its linearization}\label{sec:linear}
+
+The weight in the linearized problem becomes singular at $z=0$.
+We first compute the size of the reference film and then use three
+exact solutions of a third-order equation to estimate a height
+perturbation all the way to the edge.
+
+\subsection{The reference film}\label{sec:profile}
+We use a special case of the Airy parametrization in Duffy, Langer
+and Wilson \cite[(1.7), (2.2)--(2.5)]{DLW}. For $h^2h'''=-1$ we
+take their Airy combination to be $2^{1/6}\Bi$, then reverse and
+translate the spatial coordinate to place the dry edge on the left.
+To check \eqref{eq:profile} directly, write $b=\Bi(\xi)$ and
+$c_A=2^{-1/3}$. The equation $b_{\xi\xi}=\xi b$, the positive initial
+values of $b,b_\xi$ and the Wronskian
+$\Ai\,\Bi_\xi-\Ai_\xi\,\Bi=1/\pi$ \cite[(9.2.1), (9.2.5)--(9.2.7)]{Olver}
+give $b,b_\xi>0$ for $\xi\ge1$ and
+\[
+ z_\xi=-b^{-2},\quad H'=2c_A b_\xi/b,\quad
+ H''=2c_A(b_\xi^2-\xi b^2),\quad H'''=2c_A b^4 .
+\]
+In particular $H'>0$ and $H^2 H'''=1$. With $\zeta=2\xi^{3/2}/3$,
+the positive-axis asymptotics \cite[(9.7.1), (9.7.5), (9.7.7)--(9.7.8)]{Olver}
+are
+\[
+ \Ai(\xi)\sim\frac{e^{-\zeta}}{2\sqrt\pi\,\xi^{1/4}},\qquad
+ b\sim\frac{e^\zeta}{\sqrt\pi\,\xi^{1/4}},\qquad b_\xi/b\sim\sqrt\xi .
+\]
+Hence $z\sim(\pi/2)e^{-2\zeta}$ and $H/z\sim H'\sim K$.
+For the smaller terms we integrate $H'''=H^{-2}$ from $z$ to a
+fixed interior point and then $(zH'-H)'=zH''$ from zero. This yields
+\begin{equation}\label{eq:edge}
+ H\sim zK,\qquad H'\sim K,\qquad
+ H''\sim-\frac1{zK^2},\qquad zH'-H\sim-\frac z{K^2}.
+\end{equation}
+Indeed $K'=-1/(zK^2)$, so the integrals of $1/(z^2K^2)$ towards
+zero and of $K^{-2}$ from zero are asymptotic to $1/(zK^2)$ and
+$z/K^2$, respectively.
+
+Near zero let $H_\beta(z)=e^\beta H(e^{-\beta}z)$. This rescaled
+profile satisfies $H_\beta^2 H_\beta'''=1$. For $x=e^{-\beta}z$,
+\eqref{eq:edge} gives
+\[
+ \partial_\beta\frac{H_\beta(z)^3}{3z^3}
+ =\frac{H(x)^2(H(x)-xH'(x))}{x^3}\longrightarrow 1
+\]
+uniformly for $\beta$ in compact intervals. Integrating from $0$ to
+$\beta$ gives the stated intercept. This calculation is local to the
+edge and uses no condition at $R$.
+
+Figure~\ref{fig:scale} shows why the normalization in \eqref{eq:theta}
+matters. As $L=\log(1/z)$ increases, both height ratios in panel~(a)
+tend to one. The normalized cubic differences in panel~(b) tend to
+$1/2$ and $-1/2$. For $L=1.6,1.7,\ldots,20$ we invert $z(\xi)$ in
+\eqref{eq:profile} at $z$ and $e^{-\beta}z$ to evaluate the heights.
+Here $\beta$ labels a local change of scale. Neither speed history
+from Theorem~\ref{thm:main} enters this calculation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[page=3,width=\linewidth]{figures/figures.pdf}
+\caption{Numerical evaluation of the local rescalings $H_{\pm1/2}$
+from \eqref{eq:profile}. In both panels $z$ decreases to the right.}
+\label{fig:scale}
+\end{figure}
+
+\subsection{Excess mass and the form domain}
+For a solution of \eqref{eq:film}--\eqref{eq:data} the excess mass
+\begin{equation}\label{eq:integral}
+ Y(t,z)=\int_0^z (h(t,y)-H(y))\dd y
+\end{equation}
+satisfies $Y_t=-q$, $Y(0,\cdot)=0$ and
+\[
+ Y(t,0)=Y'(t,0)=Y(t,R)=Y''(t,R)=0 .
+\]
+Here $Y(t,R)=0$ follows from mass conservation. Conversely we will solve
+$Y_t=-q$ with $h=H+Y'$ and recover \eqref{eq:film} by differentiation.
+Since $H^2 H'''=1$, the first variation of the flux at $(u,Y)=(0,0)$ is
+\begin{equation}\label{eq:variation}
+ H^3Y''''+2Y'-uH .
+\end{equation}
+The weight $H^{-3}$ removes the coefficient of the fourth derivative
+when we test this expression. Set
+\begin{equation}\label{eq:spaces}
+ \begin{split}
+ X&=L^2((0,R),H^{-3}\dd z),\\
+ V&=\{y\in H^2(0,R): y(0)=y'(0)=y(R)=0\},\qquad
+ \norm{y}_V=\norm{y''}_2 .
+ \end{split}
+\end{equation}
+The unweighted $L^2(0,R)$ norm is denoted by $\norm{\cdot}_2$.
+For $y\in V$, the identity $y(z)=\int_0^z(z-x)y''(x)\dd x$ implies
+that $\norm{\cdot}_V$ is equivalent to the $H^2$ norm on $V$.
+We will use
+\begin{equation}\label{eq:point}
+ \abs{y(z)}\le z^{3/2}\norm{y}_V/\sqrt3,\qquad
+ \norm{y/z^2}_2\le\tfrac23\norm{y'/z}_2\le\tfrac43\norm{y}_V .
+\end{equation}
+The last two inequalities follow by integrating $|y|^2/z^4$ and
+$|y'|^2/z^2$ by parts and applying Cauchy--Schwarz.
+The boundary terms at zero vanish by the integral formula and its
+derivative with $\norm{y''}_{L^2(0,z)}$ in place of $\norm{y}_V$.
+In particular $V\hookrightarrow X$ continuously and densely, since
+$C_c^\infty(0,R)$ is dense in $X$.
+
+Let $V^*$ be the anti-dual of $V$ with $X$ as pivot, so that
+$\pair{f}{w}=(f,w)_X$ for $f\in X$. Define $\cB:V\to V^*$ by
+\begin{equation}\label{eq:form}
+ \pair{\cB y}{w}=a(y,w)
+ =\int_0^R y''\overline{w''}\dd z
+   +2\int_0^R H^{-3}y'\overline w\dd z .
+\end{equation}
+Since $H^{-3}\lesssim z^{-3}$, the drift term is bounded by
+$C\norm{y'/z}_2\norm{w/z^2}_2$. At the left endpoint
+$H^{-3}|y|^2=O(K^{-3})$, and integration by parts gives
+\begin{equation}\label{eq:coercive}
+ \operatorname{Re}a(y,y)=\norm{y}_V^2+
+ 3\int_0^R H'H^{-4}|y|^2\dd z\ge\norm{y}_V^2 .
+\end{equation}
+The integral is finite by $H'H^{-4}\lesssim z^{-4}$ and
+\eqref{eq:point}.
+
+Let $B$ be the part of $\cB$ in $X$, with domain
+$D(B)=\{y\in V:\cB y\in X\}$. More explicitly,
+\begin{equation}\label{eq:domain}
+ \begin{split}
+ D(B)&=\{y\in V:H^3y''''+2y'\in X,\ y''(R)=0\},\\
+ By&=H^3y''''+2y'.
+ \end{split}
+\end{equation}
+The sum in \eqref{eq:domain} is taken in distributions on $(0,R)$.
+To see the domain identity, first test \eqref{eq:form} in the
+interior. If the sum equals $f\in X$, then
+$y''''=H^{-3}(f-2y')\in L^2(a,R)$ for $0<a<R$. Thus $y\in H^4(a,R)$,
+by integrating four times, and
+\begin{equation}\label{eq:local}
+ \norm{y}_{H^4(a,R)}\le C_a(\norm f_X+\norm y_V).
+\end{equation}
+For tests vanishing near zero the only boundary term is
+$y''(R)\overline{w'(R)}$, with $w'(R)$ arbitrary.
+These tests are dense in $V$. Indeed, let $w_\delta$ be $w$ multiplied
+by a rescaled smooth cutoff equal to zero below $\delta$ and one
+above $2\delta$. By the product rule and \eqref{eq:point},
+\[
+ \norm{w-w_\delta}_V^2\lesssim
+ \int_0^{2\delta}\bigl(|w''|^2+|w'/z|^2+|w/z^2|^2\bigr)\dd z
+ \longrightarrow0 .
+\]
+This proves both inclusions in \eqref{eq:domain}.
+
+By Lax--Milgram, $\cB$ is an isomorphism and
+$\norm y_V\lesssim\norm{By}_X$ on $D(B)$. In particular
+$\norm{By}_X$ is equivalent to the graph norm.
+For a bounded coercive form with a dense continuous embedding into
+a Hilbert space, the associated operator is $m$-sectorial and its
+negative generates a holomorphic semigroup
+\cite[\S2, Theorem~2.1]{AE}. Applying this to \eqref{eq:form} and
+its adjoint gives $S(t)=e^{-tB}$ and $S(t)^*$ on $X$.
+Indeed, if $\widetilde B$ is the operator of the adjoint form, then
+$(B^{-1}f,g)_X=a(B^{-1}f,\widetilde B^{-1}g)=(f,\widetilde B^{-1}g)_X$
+for $f,g\in X$, so $\widetilde B=B^*$.
+By \eqref{eq:coercive} and $V\hookrightarrow X$, for some $\omega>0$,
+\[
+ \frac{d}{dt}\norm{S(t)x}_X^2
+ =-2\operatorname{Re}a(S(t)x,S(t)x)\le -2\omega\norm{S(t)x}_X^2 .
+\]
+Hence $\norm{S(t)}_{X\to X}\le e^{-\omega t}$.
+Analyticity gives $\norm{BS(t)}_{X\to X}\lesssim t^{-1}$
+for $0<t\le1$ by Cauchy's estimate on a smaller sector. Since
+$\norm y_V^2\le\norm{By}_X\norm y_X$ and the same inequality holds for
+the adjoint form,
+\begin{equation}\label{eq:smooth}
+ \norm{S(t)}_{X\to V}+\norm{S(t)^*}_{X\to V}\lesssim t^{-1/2},
+ \qquad 0<t\le1 .
+\end{equation}
+
+\subsection{A height estimate at the dry edge}
+The form bound alone gives $y'(z)=O(\sqrt z)$, which is too large
+compared with $H(z)$. To control the nonlinear flux we need the
+additional decay available on $D(B)$.
+
+\begin{lemma}\label{lem:graph}
+Every $y\in D(B)$ satisfies
+\begin{equation}\label{eq:graph}
+ \sup_{0<z\le R}\frac{|y'(z)|}{z}\lesssim\norm{By}_X .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $f=By$, $r=y'$ and $F=f/H^3$. By \eqref{eq:domain},
+\begin{equation}\label{eq:third}
+ r'''+2r/H^3=F .
+\end{equation}
+We record the variation of constants formula for general $F$, since
+we will also use it for the nonlinear equation. Put
+\begin{equation}\label{eq:modes}
+ \phi_1=H',\qquad \phi_2=zH'-H,\qquad \phi_3=z^2H'/2-zH .
+\end{equation}
+Differentiating $H'''=H^{-2}$ gives $H''''=-2H'/H^3$.
+The third derivatives of $\phi_2,\phi_3$ are respectively
+$zH''''+2H'''$ and $z^2H''''/2+2zH'''$.
+Thus all three solve \eqref{eq:third} with $F=0$.
+Let $M$ have columns $(\phi_i,\phi_i',\phi_i'')^\top$.
+Subtracting $z$ times the first column from the second and
+$z^2/2$ times the first from the third gives $\det M=H^2H'''=1$.
+If $(r,r',r'')^\top=M(A_1,A_2,A_3)^\top$, the last column of
+$M^{-1}$ gives
+\begin{equation}\label{eq:cofactors}
+ \begin{split}
+ r&=\sum_{i=1}^3 A_i\phi_i,\qquad A_i'=m_i F,\\
+ (m_1,m_2,m_3)&=H\bigl(H-zH'+z^2H''/2,\ H'-zH'',\ H''\bigr).
+ \end{split}
+\end{equation}
+For $0<z<z_0$ we have, componentwise,
+\begin{equation}\label{eq:sizes}
+ \begin{split}
+ (|\phi_1|,|\phi_2|,|\phi_3|)&\lesssim(K,z/K^2,z^2K),\\
+ (|m_1|,|m_2|,|m_3|)&\lesssim(z^2/K,zK^2,1/K)
+ \end{split}
+\end{equation}
+by \eqref{eq:edge}. For $F=f/H^3$,
+$\abs{A_i(z_0)}\lesssim\norm f_X$ by \eqref{eq:local} and the
+interior traces of $y',y'',y'''$. On any interval $J\subset(0,z_0)$,
+\[
+ \int_J |m_i F|\dd z\le\norm f_X
+ \left(\int_J |m_i|^2 H^{-3}\dd z\right)^{1/2}.
+\]
+By \eqref{eq:sizes} the three integrands on the right are bounded by
+constant multiples of $zK^{-5}$, $K/z$ and $z^{-3}K^{-5}$.
+In particular $\int_z^{z_0} K_x\dd x/x=(K^4-K_{z_0}^4)/4$.
+Integrating the first bound from zero and the other two to $z_0$ gives
+\begin{equation}\label{eq:coeffbound}
+ \begin{split}
+ |A_1(z)-A_1(0)|&\lesssim zK^{-5/2}\norm f_X,\\
+ |A_2(z)|&\lesssim K^2\norm f_X,\qquad
+ |A_3(z)|\lesssim z^{-1}K^{-5/2}\norm f_X .
+ \end{split}
+\end{equation}
+In particular $A_1(0)$ exists. The products $A_2\phi_2$ and
+$A_3\phi_3$ tend to zero. Since $r(0)=0$ and $\phi_1\sim K$,
+$A_1(0)=0$. Combining \eqref{eq:coeffbound} with \eqref{eq:sizes}
+gives $|r(z)|\lesssim z\norm f_X$ near zero.
+On $[z_0,R]$ we use \eqref{eq:local}.
+\end{proof}
+
+\section{Solutions for a prescribed speed}\label{sec:nonlinear}
+
+The input $uH$ in \eqref{eq:variation} does not belong to $X$ when
+$u\ne0$, because $\int_0^{z_0}H^{-1}\dd z=\infty$. We incorporate
+the change of speed in the leading term of the height. The remainder
+will solve an equation in $X$.
+
+\subsection{Removing the leading term}
+Fix $0<T<\tau$, $I\Subset(0,T)$ as in Theorem~\ref{thm:main},
+and $0<\alpha<1$. Throughout this section time norms are on $[0,\tau]$.
+Choose a smooth $\chi$ on $[0,R]$ equal to one near zero and zero near
+$R$, and set
+\begin{equation}\label{eq:lift}
+ \lambda=(1+u)^{1/3},\qquad P(z)=\chi(z)\int_0^z H(y)\dd y,\qquad
+ Y=(\lambda-1)P+W .
+\end{equation}
+We take the branch with $\lambda=1$ at $u=0$. Since $P''=H'$ near
+zero, \eqref{eq:edge} gives $P\in V$. The expression $H^3P''''+2P'$
+equals $3H$ near zero, so $P\notin D(B)$. Changing $\chi$ changes $P$
+by an element of $D(B)$ supported away from both ends.
+
+\begin{definition}\label{def:class}
+The space of speed perturbations and the space for the remainder are
+\begin{equation}\label{eq:class}
+ \begin{split}
+ \cU&=\{u\in C^{2+\alpha}([0,\tau],\C):\supp u\subset\overline I\},\\
+ E&= C^{1+\alpha}([0,\tau],D(B))\cap C^{2+\alpha}([0,\tau],X).
+ \end{split}
+\end{equation}
+We use the graph norm on $D(B)$ and the sum norm on $E$.
+For $u\in\cU$ a solution in this class is given by
+$h=H+(\lambda-1)P'+W'$ with $W\in E$, $W(0)=0$ and
+\begin{equation}\label{eq:weq}
+ \dot W+\dot\lambda P+Q(u,W)=0,\qquad
+ Q(u,W)=h^3h'''-(1+u)h
+\end{equation}
+in $X$ at each time.
+\end{definition}
+
+The cutoff in \eqref{eq:lift} affects only the decomposition of
+\eqref{eq:integral}. We now show that the flux in \eqref{eq:weq}
+belongs to $X$. At a fixed time and where $\chi=1$ near zero, put
+$\rho=W'/H$. Then $h=H(\lambda+\rho)$ and
+$H^3 h'''=\lambda H+BW-2H\rho$. Hence
+\begin{equation}\label{eq:cancel}
+ Q(u,W)=(\lambda+\rho)^3 BW
+        -H\rho^2(\lambda+\rho)(3\lambda+2\rho).
+\end{equation}
+By \eqref{eq:graph}, $|\rho|\lesssim K^{-1}\norm{BW}_X$.
+For $\rho_j=W_j'/H$ and $z_0$ within this neighborhood,
+\begin{equation}\label{eq:quadratic}
+ \int_0^{z_0}\frac{|H\rho_1\rho_2|^2}{H^3}\dd z
+ \lesssim \norm{BW_1}_X^2\norm{BW_2}_X^2
+           \int_0^{z_0}\frac{\dd z}{zK^5}<\infty .
+\end{equation}
+All remaining factors of $\rho$ in \eqref{eq:cancel} act by bounded
+multiplication. On $[z_0,R]$, \eqref{eq:local} controls $W'$ in
+$L^\infty$ and $W''''$ in $L^2$. Thus $Q$ is analytic near zero
+from $\C\times D(B)$ to $X$ and $D_WQ(0,0)=B$.
+The same multilinear estimates and the product rule give analyticity
+from a neighborhood of zero in $\cU\times E$ to $C^{1+\alpha}([0,\tau],X)$.
+
+\subsection{Compatibility at the initial time}
+The equation must give a flux in $V$ for the intercept calculation.
+We therefore solve for one more time derivative than is needed for
+an $X$-valued flux. Write $G=C^{1+\alpha}([0,\tau],X)$ and set
+\begin{align*}
+ E_0&=\{W\in E:W(0)=\dot W(0)=\ddot W(0)=0\},\\
+ G_0&=\{f\in G:f(0)=\dot f(0)=0\}.
+\end{align*}
+The values of $W$ and $\dot W$ here are in $D(B)$, and that of
+$\ddot W$ is in $X$. The two extra equalities follow for any solution
+in Definition~\ref{def:class} by evaluating \eqref{eq:weq} and its
+time derivative at zero, since $u$ vanishes near zero.
+
+\begin{lemma}\label{lem:time}
+The map $\partial_t+B:E_0\to G_0$ is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+For $\sigma\in\R$, the form $a+i\sigma(\cdot,\cdot)_X$ is coercive.
+Lax--Milgram gives the inverse of $i\sigma+B$ on $X$. If
+$(i\sigma+B)y=f$, taking real and imaginary parts of the pairing
+with $y$ and using $|\operatorname{Im}a(y,y)|\lesssim\norm y_V^2$
+gives
+\[
+ \norm y_V^2+|\sigma|\norm y_X^2\lesssim\norm f_X\norm y_X .
+\]
+Thus $A=-B$ is closed, $i\R\subset\rho(A)$ and
+$\sup_{\sigma\in\R}\norm{\sigma(i\sigma-A)^{-1}}_{X\to X}<\infty$.
+By Arendt, Batty and Bu \cite[Theorem~6.1]{ABB}, under these conditions
+each globally $\alpha$-H\"older $b:\R\to X$ admits a unique solution of
+$\dot w-Aw=b$ in
+$C^{1+\alpha}(\R,X)\cap C^\alpha(\R,D(A))$.
+In this whole-line convention $w$ grows at most polynomially, by
+\cite[(2.2)]{ABB} applied in the graph norm.
+
+Given $f\in G_0$, extend $\dot f$ by zero to $t<0$ and by $\dot f(\tau)$
+to $t>\tau$. This is globally $\alpha$-H\"older since $\dot f(0)=0$.
+For the resulting $w$ and $s<t\le0$, $w(t)=S(t-s)w(s)$. Sending
+$s\to-\infty$ gives $w(t)=0$ by exponential decay. Also $\dot w(0)=0$.
+Consequently $W(t)=\int_0^t w(s)\dd s$ belongs to $E_0$ and
+$\dot W+BW=f$ since $f(0)=0$. The homogeneous problem has only the
+zero solution by the semigroup formula. The bounded inverse theorem
+now applies.
+\end{proof}
+
+\subsection{The solution and its boundary values}
+We can now solve the equation for small controls. We also need
+uniqueness on the constant-speed interval when its initial height is
+one of the perturbed films.
+
+\begin{proposition}\label{prop:solution}
+For every sufficiently small $u\in\cU$, \eqref{eq:weq} has a unique
+solution in a fixed neighborhood of zero in $E$ with $W(0)=0$.
+The solution belongs to $E_0$ and depends analytically on $u$.
+For real controls, $h\ge H/2$ and
+\eqref{eq:film}--\eqref{eq:data} hold with the regularity of
+Theorem~\ref{thm:main}. As $z\downarrow0$, uniformly in time,
+\begin{equation}\label{eq:boundary}
+ q=O(z^{3/2}),\qquad h/H\longrightarrow v^{1/3},\qquad
+ h^2 h'''\longrightarrow v .
+\end{equation}
+If two such small solutions agree at $T$, they agree throughout
+$[T,\tau]$.
+\end{proposition}
+
+\begin{proof}
+On $\cU\times E_0$ near zero the left side of \eqref{eq:weq} is
+analytic into $G_0$. Its value at $(0,0)$ is zero and its partial
+derivative in $W$ is the isomorphism of Lemma~\ref{lem:time}.
+The analytic implicit function theorem gives the solution and local
+uniqueness. Complex conjugation preserves the equation, so real data
+give real solutions. By \eqref{eq:graph} and \eqref{eq:lift} we can
+shrink the neighborhood so that $|h/H-1|\le1/2$ even for complex
+controls.
+
+In $X$ we have $q=Q(u,W)=-\dot\lambda P-\dot W$. The right side
+belongs to $C^\alpha([0,\tau],V)$, giving the flux traces at both ends
+and the first bound in \eqref{eq:boundary} by \eqref{eq:point}.
+From \eqref{eq:lift} and \eqref{eq:domain},
+$h=H+Y'\in C^{1+\alpha}([0,\tau],H^1(0,R))$, with
+$h(t,0)=0$ and $h'(t,R)=H'(R)$. On $[a,R]$, $a>0$, we first have
+$h\in C^{1+\alpha}([0,\tau],H^3(a,R))$ by \eqref{eq:local}.
+The identity
+\begin{equation}\label{eq:recover}
+ h'''=(q+v h)/h^3
+\end{equation}
+then gives $h\in C^\alpha([0,\tau],H^5(a,R))$ by the product
+rule and the lower bound on $|h|$. Thus differentiation of $Y_t=-q$
+gives the height equation pointwise in the interior. The last two
+limits in \eqref{eq:boundary} follow from $h/H=\lambda+O(K^{-1})$
+near zero and $q/h\to0$ in \eqref{eq:recover}.
+For a real control the laboratory flux $j=q+vh$ therefore satisfies
+\[
+ \frac{j^2}{h^3}=h^3(h''')^2\sim\frac{v^2}{h}
+ \quad (z\downarrow0).
+\]
+The integral in $z$ diverges at every time by \eqref{eq:edge}.
+
+Finally suppose $h_1(T)=h_2(T)$. On $[T,\tau]$, $u_1=u_2=0$
+and $W_j=Y_j$, so $W_1(T)=W_2(T)$.
+Equation \eqref{eq:weq} gives equal first derivatives in $X$, hence
+in $D(B)$ since both belong to $D(B)$. Differentiating once gives equal
+second derivatives in $X$. Thus $Z=W_1-W_2$ belongs to $E_0$ on
+$[T,\tau]$ with initial time $T$. On that interval put
+$N(W)=Q(0,W)-BW$. As a map from $E$ to $G$, $N$ is analytic with
+$DN(0)=0$. The translated Lemma~\ref{lem:time} gives
+\[
+ \norm Z_E\lesssim\norm{N(W_1)-N(W_2)}_G
+ \lesssim(\norm{W_1}_E+\norm{W_2}_E)\norm Z_E ,
+\]
+where all norms are restricted to $[T,\tau]$. For sufficiently small
+controls this implies $Z=0$.
+\end{proof}
+
+\section{The intercept at zero thickness}\label{sec:trace}
+
+For $u(t)\ne0$, \eqref{eq:boundary} and \eqref{eq:edge} give a leading
+term $u(t)L_z$ in the quotient in \eqref{eq:theta}. On $[T,\tau]$
+the leading term cancels, but the graph bound $h-H=O(z)$ still allows
+growth of order $K^2$ in that quotient. We use the equation twice
+to recover the smaller term that has a finite limit.
+
+
+\begin{proposition}\label{prop:trace}
+For the solutions of Proposition~\ref{prop:solution}, the limit
+\eqref{eq:theta} exists in $C^\alpha([T,\tau])$ and defines an
+analytic map $\Theta:u\mapsto\Theta_u$ near zero in $\cU$.
+For a direction $\eta\in\cU$, write $y=D_uY(0)[\eta]$. Then
+\begin{equation}\label{eq:dtrace}
+ D\Theta(0)[\eta](t)=
+ \lim_{z\downarrow0} H(z)^2 y'(t,z)/z^3,\qquad T\le t\le\tau .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+All estimates here hold in the $C^\alpha([T,\tau])$ norm, uniformly
+on a small complex ball of controls. Let $r=h-H=W'$ and $\rho=r/H$.
+We have $r=O(z)$ by \eqref{eq:graph} applied also to time differences,
+and $q=O(z^{3/2})$ by \eqref{eq:point}. In particular $(1+\rho)^{-1}$
+is bounded in that time norm near zero. Subtracting $H'''=H^{-2}$
+from \eqref{eq:recover} with $v=1$ gives \eqref{eq:third} with
+\begin{equation}\label{eq:source}
+ F=\frac{q}{h^3}+\frac{\rho^2(3+2\rho)}{H^2(1+\rho)^2}.
+\end{equation}
+Suppose $r=O(zK^{-p})$ for $p=0$ or $1$. Then
+\[
+ F=O(z^{-3/2}K^{-3}+z^{-2}K^{-4-2p})
+   =O(z^{-2}K^{-4-2p}),
+\]
+since $z^{1/2}K^{1+2p}\to0$. In \eqref{eq:cofactors} the values
+$A_i(z_0)$ are bounded by interior regularity. Using \eqref{eq:sizes}
+and integrating the first and third coefficient equations gives
+\begin{equation}\label{eq:iteration}
+ \begin{split}
+ A_1(z)-A_1(0)&=O(zK^{-5-2p}),\qquad
+ A_3(z)=O(z^{-1}K^{-5-2p}),\\
+ A_2'(z)&=O(1/(zK^{2+2p})).
+ \end{split}
+\end{equation}
+Indeed $A_1'=O(K^{-5-2p})$ is integrable at zero, while
+$A_3'=O(z^{-2}K^{-5-2p})$ is integrated from $z_0$.
+For $p=0$, $K'=-1/(zK^2)$ gives $A_2=O(K)$.
+Thus $A_2\phi_2$ and $A_3\phi_3$ vanish at zero, so $A_1(0)=0$
+as in Lemma~\ref{lem:graph}. It follows that $r=O(z/K)$.
+
+We may now use $p=1$ in \eqref{eq:iteration}. Since
+$\int_0^z\dd x/(xK_x^4)=1/K$, we obtain
+$A_2(z)=A_2(0)+O(K^{-1})$ and $r=O(z/K^2)$.
+By \eqref{eq:edge}, $H^2\phi_2/z^3\to-1$.
+The other two terms $A_i\phi_i$ are $O(zK^{-6})$. Consequently
+\begin{equation}\label{eq:intercept}
+ \frac{h^3-H^3}{3z^3}
+ =\frac{H^2r}{z^3}+\frac{Hr^2+r^3/3}{z^3}
+ \longrightarrow -A_2(0)
+\end{equation}
+in the time norm, the second fraction being $O(K^{-3})$.
+At every fixed $z>0$ the left side is holomorphic in $u$ by
+Proposition~\ref{prop:solution}. The convergence is uniform on the
+control ball. The Cauchy formula on complex lines, with a common
+radius on any smaller ball for unit directions, gives holomorphy
+of the limit and permits differentiation before passing to the limit.
+Differentiating the cubic at $h=H$ yields \eqref{eq:dtrace}.
+\end{proof}
+
+
+We next express the linear measurement in terms of the flux. The
+factor that multiplies $F$ in the second coefficient equation will
+determine the short-time behavior of the response. Write
+\begin{equation}\label{eq:psi}
+ \Psi=m_2=H(H'-zH''),\qquad \Psi/H^2\sim 1/z
+ \quad(z\downarrow0).
+\end{equation}
+
+\begin{lemma}\label{lem:ell}
+For $f\in V$, define
+\begin{equation}\label{eq:ell}
+ \ell(f)=\lim_{z\downarrow0}\frac{H^2(B^{-1}f)'(z)}{z^3}.
+\end{equation}
+The limit exists and defines a bounded linear functional on $V$.
+There is a bounded linear functional $b_0$ on $X$ such that,
+for $f\in V$ and $0<\delta<z_0$,
+\begin{equation}\label{eq:ellformula}
+ \begin{split}
+ \ell(f)&=b_0(f)+\int_0^{z_0}\frac{\Psi f}{H^3}\dd z,\\
+ \int_0^\delta\frac{|\Psi f|}{H^3}\dd z
+ &\lesssim\sqrt\delta\, K_\delta^{-1}\norm f_V .
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $r=(B^{-1}f)'$, we have $F=f/H^3$ in \eqref{eq:third}.
+By \eqref{eq:point}, $|F|\lesssim z^{-3/2}K^{-3}\norm f_V$.
+Thus \eqref{eq:iteration} applies directly with $p=1$ and
+$A_1(0)=0$ by \eqref{eq:coeffbound} and $r(0)=0$.
+As in \eqref{eq:intercept}, the limit in \eqref{eq:ell} equals
+$-A_2(0)$. Integrating $A_2'=\Psi f/H^3$ gives
+\eqref{eq:ellformula} with $b_0(f)=-A_2(z_0)$, bounded on $X$
+by \eqref{eq:local}. The integral estimate follows from
+$|\Psi f|/H^3\lesssim z^{-1/2}K^{-1}\norm f_V$.
+\end{proof}
+
+\section{The response to the speed history}\label{sec:response}
+
+The functional $\ell$ acts on the linearized flux at the observation
+time. To evaluate it we first follow the input $H$ in
+\eqref{eq:variation} under the semigroup. This requires a distinction
+between the spaces $X$ and $V^*$ at time zero.
+
+\subsection{Evolution of the singular input}
+We identify $H$ with the functional
+$\pair H w=\int_0^R H^{-2}\overline w\dd z$. For small $t>0$,
+\eqref{eq:edge} and \eqref{eq:point} give
+\begin{equation}\label{eq:split}
+ \begin{split}
+ \norm{H\mathbf 1_{(0,t)}}_{V^*}
+  &\lesssim\int_0^t z^{-1/2}K^{-2}\dd z
+   \lesssim\sqrt t\, K_t^{-2},\\
+ \norm{H\mathbf 1_{[t,R]}}_X^2
+  &=\int_t^R H^{-1}\dd z\lesssim K_t^2.
+ \end{split}
+\end{equation}
+In particular $H\in V^*\setminus X$. For $t>0$ define $J(t)\in X$ by
+\begin{equation}\label{eq:J}
+ (J(t),x)_X=\pair H{S(t)^*x},\qquad x\in X .
+\end{equation}
+This is well defined by \eqref{eq:smooth} and the semigroup property.
+It also gives $J(t+s)=S(s)J(t)$ for $t,s>0$.
+Thus $J$ is analytic on $(0,\infty)$ with values in every
+$D(B^k)$, $k\ge1$, and $\dot J=-BJ$.
+
+\begin{lemma}\label{lem:J}
+As $t\downarrow0$,
+\begin{equation}\label{eq:boundsJ}
+ \norm{J(t)}_X+\sqrt t\,\norm{J(t)}_V
+ +t^{-1/2}\norm{J(t)-H}_{V^*}\lesssim K_t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the near part of $H$ in \eqref{eq:split} use
+$\norm{S(t)^*}_{X\to V}\lesssim t^{-1/2}$ in \eqref{eq:J}, and
+for the far part use boundedness on $X$. This gives
+$\norm{J(t)}_X\lesssim K_t^{-2}+K_t$.
+Applying \eqref{eq:smooth} to $J(t)=S(t/2)J(t/2)$ gives the $V$ bound.
+Hence
+\[
+ \norm{\dot J(t)}_{V^*}=\norm{\cB J(t)}_{V^*}
+ \lesssim t^{-1/2}K_t .
+\]
+This is integrable at zero, so $J(0+)$ exists in $V^*$.
+For $w\in D(B^*)$, $S(t)^*w\to w$ in the graph norm of $B^*$,
+hence in $V$. Thus \eqref{eq:J} identifies $J(0+)$ with $H$
+on $D(B^*)$. To see that this suffices, the adjoint form gives an
+isomorphism $V\to V^*$ under which $D(B^*)$ is the inverse image of
+$X$. The pivot space $X$ is dense in $V^*$ by duality, so $D(B^*)$
+is dense in $V$. This identifies the limit on all of $V$.
+Finally $\int_0^t s^{-1/2}K_s\dd s\lesssim\sqrt t\,K_t$,
+giving the last bound.
+\end{proof}
+
+
+\subsection{Identification of the response kernel}
+We now connect $J$ to the derivative of the actual intercept. The
+singular term in the integrated equation reappears when we differentiate
+the leading term in \eqref{eq:lift}.
+
+\begin{proposition}\label{prop:kernel}
+Set $k(t)=\ell(J(t))$ and $g(t)=-\dot k(t)$ for $t>0$.
+These functions are real analytic, and for $\eta\in\cU$ and
+$T\le t\le\tau$,
+\begin{equation}\label{eq:convolution}
+ D\Theta(0)[\eta](t)=\int_I g(t-s)\eta(s)\dd s .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Analyticity follows from \eqref{eq:J}, the continuous inclusion
+$D(B)\subset V$ and Lemma~\ref{lem:ell}. All operators preserve real
+data. In the notation of \eqref{eq:dtrace}, put $w=D_uW(0)[\eta]$,
+so $y=\eta P/3+w$. We have
+\[
+ \cB P-3H\in X .
+\]
+Indeed $H^3P''''+2P'-3H$ vanishes near zero and is smooth elsewhere.
+Testing away from zero gives the identity in $V^*$ with this function,
+since $P$ vanishes near $R$. The density argument for
+\eqref{eq:domain} extends it to all tests in $V$.
+Thus differentiation of \eqref{eq:weq} using \eqref{eq:variation}
+gives in $X$
+\[
+ \dot w + Bw=-\dot\eta P/3-\eta(\cB P-3H)/3 .
+\]
+Adding the derivative and the form operator applied to $\eta P/3$
+gives
+\begin{equation}\label{eq:lin}
+ \dot y+\cB y=\eta H\quad\text{in }V^*,\qquad y(0)=0 .
+\end{equation}
+For $x\in D(B^*)$ we have
+\[
+ \frac{d}{ds}(y(s),S(t-s)^*x)_X
+ =\pair{\dot y(s)+\cB y(s)}{S(t-s)^*x}
+ =\eta(s)(J(t-s),x)_X
+\]
+for $0<s<t$ by \eqref{eq:form}, \eqref{eq:lin} and \eqref{eq:J}.
+Integrating and using density of $D(B^*)$ in $X$ gives, for $t\ge T$,
+\begin{equation}\label{eq:duhamel}
+ y(t)=\int_I J(t-s)\eta(s)\dd s .
+\end{equation}
+The lags in \eqref{eq:duhamel} are at least $T-\sup I>0$, so the
+integral converges in $D(B^2)$. Since $\eta(t)=0$ for $t\ge T$, the
+linearized relative flux is $By(t)\in D(B)\subset V$.
+Thus \eqref{eq:dtrace} and \eqref{eq:ell} give
+\[
+ D\Theta(0)[\eta](t)=\ell(By(t))
+   =\int_I \ell(BJ(t-s))\eta(s)\dd s .
+\]
+Since $BJ=-\dot J$, this proves \eqref{eq:convolution}.
+\end{proof}
+
+\subsection{A logarithmic singularity}
+The integral in \eqref{eq:ellformula} would diverge logarithmically
+for $f=H$ by \eqref{eq:psi}. To measure the divergence for $f=J(t)$,
+we must control both the omission of a small interval next to zero
+and the error in replacing $J(t)$ by $H$ on the rest.
+
+\begin{lemma}\label{lem:singularity}
+As $t\downarrow0$ we have
+\[
+ k(t)=\log(1/t)+O\bigl(\sqrt{\log(1/t)}\bigr).
+\]
+In particular $g$ is unbounded on every interval $(0,b)$, $b>0$.
+\end{lemma}
+
+\begin{proof}
+For $0<\delta<z_0/4$ multiply $\Psi$ by a smooth cutoff between
+zero and one, supported in $[\delta,z_0]$ and equal to one on
+$[2\delta,z_0/2]$. Use a fixed rescaled transition at the left
+and a fixed transition at the right. Call the product $\psi_\delta$.
+From $H'''=H^{-2}$ and \eqref{eq:edge},
+\begin{align*}
+ \Psi&=O(zK^2),\\
+ \Psi'&=(H')^2-zH'H''-z/H=O(K^2),\\
+ \Psi''&=H''(H'-zH'')-1/H=O(1/(zK)).
+\end{align*}
+On $[\delta,2\delta]$ differentiation of the cutoff thus costs
+$O(\delta^{-1}K_\delta^2)$ pointwise for $\psi_\delta''$.
+The $L^2$ norm of $\Psi''$ on $[2\delta,z_0]$ is
+$O(\delta^{-1/2}K_\delta^{-1})$. Hence
+\begin{equation}\label{eq:test}
+ \psi_\delta\in V,\qquad
+ \norm{\psi_\delta}_V\lesssim\delta^{-1/2}K_\delta^2 .
+\end{equation}
+
+First compare $k(t)$ with $(J(t),\psi_\delta)_X$.
+In \eqref{eq:ellformula}, $b_0(J(t))$ and the right transition
+contribute $O(\norm{J(t)}_X)$. By the integral bound in
+\eqref{eq:ellformula}, the contribution from $(0,2\delta)$ is at most
+$C\sqrt\delta\,K_\delta^{-1}\norm{J(t)}_V$.
+Next replace $J(t)$ in the pairing by $H$ using \eqref{eq:test}.
+The two transitions contribute a bounded error to the integral of
+$\Psi/H^2$ by \eqref{eq:psi}. In total,
+\begin{equation}\label{eq:error}
+ \begin{split}
+ \left|k(t)-\int_\delta^{z_0}\frac{\Psi}{H^2}\dd z\right|
+ &\lesssim 1+\norm{J(t)}_X+\sqrt\delta\,K_\delta^{-1}\norm{J(t)}_V\\
+ &\hphantom{\lesssim{}}+\delta^{-1/2}K_\delta^2\norm{J(t)-H}_{V^*}.
+ \end{split}
+\end{equation}
+Take $\delta=tL_t$, so $L_\delta=L_t-\log L_t\sim L_t$.
+By \eqref{eq:boundsJ} the last two terms in \eqref{eq:error} are
+$O(\sqrt{L_t})$ and $O(K_t^3/\sqrt{L_t})=O(\sqrt{L_t})$.
+For the integral itself, \eqref{eq:edge} gives
+\[
+ \int_\delta^{z_0}\frac{\Psi}{H^2}\dd z
+ =\log\frac{H(z_0)}{H(\delta)}
+   -\int_\delta^{z_0}\frac{zH''}{H}\dd z
+ =L_\delta+O(\log L_\delta),
+\]
+since $|zH''/H|\lesssim 1/(zK^3)$. This proves the estimate for $k$.
+If $g=-\dot k$ were bounded near zero, $k$ would have a finite
+limit there.
+\end{proof}
+
+
+\section{Exact matching and separation of the films}\label{sec:matching}
+
+The response at each delay depends on a different translate of $g$.
+Although the histories are supported strictly before $T$, real
+analyticity lets us test a linear relation between these translates
+near the first singularity. We will use only the unboundedness
+proved in Lemma~\ref{lem:singularity}.
+
+\begin{proposition}\label{prop:inverse}
+For every nonempty finite $D_0\subset[0,\tau-T)$ there is a real
+subspace $U_0\subset C_c^\infty(I)$ of dimension $1+|D_0|$ such that
+\begin{equation}\label{eq:map}
+ u\longmapsto
+ \left(\int_0^T u(s)\dd s,\ \bigl(\Theta_u(T+d)\bigr)_{d\in D_0}\right)
+\end{equation}
+is a real analytic diffeomorphism from a neighborhood of zero in
+$U_0$ onto a neighborhood of zero in $\R^{1+|D_0|}$.
+\end{proposition}
+
+\begin{proof}
+Order the delays increasingly and form the column vector
+\[
+ F(s)=\bigl(1,(g(T+d-s))_{d\in D_0}\bigr)^\top,\qquad s\in I .
+\]
+Suppose a linear combination of its components vanishes on a nonempty
+open subinterval. If $d_1=\min D_0$, the relation extends by real
+analyticity to $s<T+d_1$. As $s$ increases to $T+d_1$, all terms except
+$g(T+d_1-s)$ remain bounded. By Lemma~\ref{lem:singularity} the
+coefficient of that term is zero. Repeating the continuation with
+the remaining delays removes all the translates, and then the
+constant coefficient is zero.
+
+Choose a nonnegative, nonzero $\omega\in C_c^\infty(I)$.
+For $a\in\R^{1+|D_0|}$ let $u_a(s)=\omega(s)a^\top F(s)$ on $I$
+and zero elsewhere. By Proposition~\ref{prop:trace}, the map
+\eqref{eq:map} evaluated at $u_a$ is real analytic in $a$ near zero.
+It takes zero to zero. By \eqref{eq:convolution} the Jacobian at zero is
+\[
+ \int_I \omega(s) F(s)F(s)^\top\dd s .
+\]
+For $a\ne0$ the quadratic form $\int_I\omega|a^\top F|^2\dd s$
+is positive by independence on an interval where $\omega>0$.
+Thus $a\mapsto u_a$ is injective. Taking $U_0$ to be its range, we
+obtain the result by the inverse function theorem.
+\end{proof}
+
+The Gram matrix can be poorly conditioned for nearby delays. As two
+delays coalesce, their translates of $g$ converge uniformly to the same
+function on $\supp\omega$, so the two rows approach one another.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $D_0=D\cup\{d_*\}$. In the inverse of \eqref{eq:map} prescribe
+zero in every coordinate except $d_*$, where we prescribe $\sigma$.
+Write $u(\sigma)$ for the resulting control and $h_\sigma$ for its
+film. The controls $u_\pm=u(\pm\varepsilon)$ have support in
+$\supp\omega$ and tend to zero in every $C^k$ norm, since their
+coefficients in a fixed smooth basis tend to zero.
+For sufficiently small $\varepsilon$ the speeds are positive and
+Proposition~\ref{prop:solution} applies. The prescription gives
+\eqref{eq:motion}, \eqref{eq:agree} and the extra intercepts in
+\eqref{eq:differ}. If $h_{\varepsilon}(T)=h_{-\varepsilon}(T)$,
+uniqueness on $[T,\tau]$ would give the same extra intercept.
+
+For the quantitative bound let $\eta=\partial_\sigma u(0)$ and
+$y=D_uY(0)[\eta]$. Differentiating the extra coordinate gives
+$D\Theta(0)[\eta](T+d_*)=1$. If $y'(T)=0$ in $L^2(0,R)$, then
+$y(T)=0$ since $y(T,0)=0$. Equation \eqref{eq:lin} is homogeneous
+from $T$ on, so $y(T+d_*)=S(d_*)y(T)=0$, with $S(0)$ the identity.
+This contradicts \eqref{eq:dtrace}. By analytic dependence,
+\[
+ h_\varepsilon(T)-h_{-\varepsilon}(T)
+      =2\varepsilon y'(T)+o(\varepsilon)\quad\text{in }L^2(0,R).
+\]
+This proves \eqref{eq:differ}, including the case $d_*=0$.
+\end{proof}
+
+For general continuous observations we can still arrange equality.
+In this case the common values and the particular delay that
+distinguishes the two films are determined by the construction.
+
+\begin{corollary}\label{cor:continuous}
+Let $m\ge1$ and let $\mathcal M$ be a continuous map from a neighborhood
+of zero in the real part of $\cU$ to $\R^m$. Fix $m+1$ distinct
+delays in $(0,\tau-T)$. There exist two arbitrarily small controls in
+$C_c^\infty(I)$ with zero integral, identical $\mathcal M$ values and
+different terminal films. Their intercepts differ for at least one
+of the chosen delays.
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{prop:inverse} with the chosen delays. Set the
+displacement perturbation to zero and let the vector of intercepts
+range over a small sphere centered at zero in $\R^{m+1}$. Composing
+the inverse with $\mathcal M$ gives a continuous map of this sphere
+to $\R^m$. By the Borsuk--Ulam theorem \cite[Theorem~2.1.1, (BU1a)]{Mat},
+two antipodal points have the same image. Their intercept vectors are
+different, hence their films at $T$ differ by
+Proposition~\ref{prop:solution}. The radius can be arbitrarily small.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+
+\bibitem{ABB}
+W.~Arendt, C.~Batty and S.~Bu,
+\href{https://doi.org/10.4064/sm160-1-2}{Fourier multipliers for
+H\"older continuous functions and maximal regularity},
+\emph{Studia Math.} \textbf{160} (2004), 23--51.
+
+\bibitem{AE}
+W.~Arendt and A.~F.~M. ter Elst,
+\href{https://www.theta.ro/jot/archive/2012-067-001/2012-067-001-003.html}{Sectorial
+forms and degenerate differential operators},
+\emph{J. Operator Theory} \textbf{67} (2012), 33--72.
+
+\bibitem{DLW}
+B.~R. Duffy, M.~Langer and S.~K. Wilson,
+\href{https://doi.org/10.1017/S095679251500008X}{Closed-form
+solution of a thermocapillary free-film problem due to Pukhnachev},
+\emph{European J. Appl. Math.} \textbf{26} (2015), 721--741.
+
+\bibitem{GW}
+M.~V. Gnann and A.~C. Wisse,
+\href{https://doi.org/10.1016/j.jfa.2025.110941}{Classical solutions
+to the thin-film equation with general mobility in the perfect-wetting
+regime}, \emph{J. Funct. Anal.} \textbf{289} (2025), no.~8, 110941.
+
+\bibitem{KRV}
+H.~Kn\"upfer, F.~B. Roodenburg and J.~J.~L. Vel\'azquez,
+Contact-line pinning for a class of weak solutions to the thin-film
+equation in the no-slip regime, preprint (2026),
+\href{https://arxiv.org/abs/2612.19962v1}{arXiv:2612.19962v1}.
+
+\bibitem{KV}
+H.~Kn\"upfer and J.~J.~L. Vel\'azquez,
+Formal contact-line regimes in the vanishing-slip limit of the thin-film
+equation, preprint (2026),
+\href{https://arxiv.org/abs/2512.17463v2}{arXiv:2512.17463v2}
+(\href{https://arxiv.org/html/2512.17463v2}{HTML},
+\href{https://arxiv.org/pdf/2512.17463v2}{PDF}).
+
+\bibitem{Mat}
+J.~Matou\v{s}ek,
+\href{https://doi.org/10.1007/978-3-540-76649-0}{\emph{Using the
+Borsuk--Ulam Theorem}}, Springer, Berlin, 2003.
+
+\bibitem{Olver}
+F.~W.~J. Olver,
+\href{https://dlmf.nist.gov/9}{Airy and related functions},
+in \emph{NIST Digital Library of Mathematical Functions}, Ch.~9,
+\href{https://dlmf.nist.gov/9.2}{\S9.2} and
+\href{https://dlmf.nist.gov/9.7}{\S9.7}.
+
+\bibitem{PBSA}
+H.~Perrin, D.~Belardinelli, M.~Sbragaglia and B.~Andreotti,
+\href{https://doi.org/10.1103/PhysRevFluids.3.044001}{Response
+function of a moving contact line},
+\emph{Phys. Rev. Fluids} \textbf{3} (2018), 044001.
+
+\end{thebibliography}
+
+\section*{Declaration of AI use}
+OpenAI's GPT-6.3 Astra assisted with mathematical exploration and
+checking, manuscript drafting and editing, figure preparation, and
+the accompanying numerical checks. The AI tool is not an author.
+
+\end{document}

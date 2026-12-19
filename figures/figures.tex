@@ -1,0 +1,155 @@
+% Three editable vector illustrations. Run pdflatex figures.tex here.
+% Each page is one tightly cropped drawing at the manuscript's print width.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,tikz}
+\usetikzlibrary{arrows.meta}
+\input{airy-data.tex}
+\nofiles
+
+\definecolor{ink}{HTML}{17394B}
+\definecolor{sea}{HTML}{006F79}
+\definecolor{copper}{HTML}{AF481D}
+\definecolor{guide}{HTML}{6B808A}
+\definecolor{faint}{HTML}{C3D2D6}
+\definecolor{water}{HTML}{DCEFF0}
+\definecolor{sand}{HTML}{F9EADB}
+\ifdefined\GrayProof\selectcolormodel{gray}\fi
+\tikzset{
+  axis/.style={ink,line width=.62pt},
+  guide line/.style={guide,line width=.55pt,dash pattern=on 2pt off 2pt},
+  dimension/.style={ink,line width=.64pt,
+     {Stealth[length=4pt,width=3pt]}-{Stealth[length=4pt,width=3pt]}},
+  speed/.style={copper,line width=1.45pt,-{Stealth[length=6.3pt,width=5.4pt]}},
+  tag/.style={font=\sffamily\fontsize{9.4}{11}\selectfont},
+  plus curve/.style={sea,line width=1.42pt},
+  minus curve/.style={copper,line width=1.38pt,dash pattern=on 4.2pt off 2.2pt}
+}
+
+% Ship just the drawing, with no running matter. The main paper needs
+% only graphicx and these three vector pages, even on a system without PGF.
+\newsavebox{\drawing}
+\newcommand{\sheet}[2]{%
+  \begingroup
+  \sbox{\drawing}{%
+    \begin{tikzpicture}[x=1pt,y=1pt,inner sep=1.4pt,outer sep=0pt,
+      text=ink,line cap=round,line join=round,font=\small]
+      \path[use as bounding box] (0,0) rectangle (360,#1);
+      #2
+    \end{tikzpicture}}%
+  \pdfhorigin=0pt\pdfvorigin=0pt
+  \pdfpagewidth=\wd\drawing
+  \pdfpageheight=\dimexpr\ht\drawing+\dp\drawing\relax
+  \shipout\box\drawing
+  \endgroup}
+
+\newcommand{\plusmark}[2]{\fill[sea] (#1,#2) circle[radius=2.7pt];}
+\newcommand{\minusmark}[2]{%
+  \draw[copper,fill=white,line width=1.2pt]
+    (#1,#2) ++(-4.3,-4.3) rectangle ++(8.6,8.6);}
+\newcommand{\bothmarks}[2]{\minusmark{#1}{#2}\plusmark{#1}{#2}}
+
+\begin{document}
+% 1. Schematic. The drawn surface is a Bezier guide, not PDE data.
+% The point at z is the join of the two cubics. The dashed cut is
+% at the right end of the translating interval, not a second dry edge.
+\sheet{121}{
+  \def\surface{(45,34) .. controls (45,45) and (100,60) .. (158,71)
+              .. controls (216,82) and (252,87) .. (282,91)}
+  \fill[water] \surface -- (282,34) -- cycle;
+  \draw[axis,-{Stealth[length=5pt]}] (6,34) -- (345,34)
+    node[right] {$x$};
+  \draw[guide line] (45,39) -- (45,101);
+  \draw[guide line] (282,34) -- (282,104);
+  \draw[sea,line width=1.6pt] \surface;
+  \draw[dimension] (158,35) -- (158,70);
+  \node[right] at (162,52) {$h(t,z)$};
+  \fill[sea] (158,71) circle[radius=1.9pt];
+  \foreach \a in {45,282}{
+    \draw[speed] (\a,104) -- ++(41,0)
+       node[midway,above=2pt,text=copper] {$v(t)$};
+  }
+  \node[tag] at (21,70) {dry edge};
+  \node at (21,55) {$q=0$};
+  \draw[guide,line width=.58pt] (30,48) -- (42,37);
+  \fill[ink] (45,34) circle[radius=2.5pt];
+  \draw[ink,line width=.8pt] (241,85.53) -- (301,93.53);
+  \fill[ink] (282,91) circle[radius=2.2pt];
+  \node[tag,anchor=east] at (240,100) {fixed slope $H'(R)$};
+  \draw[guide,line width=.58pt] (242,99) -- (254,99) -- (266,89);
+  \node[tag,anchor=west] at (288,70) {moving cut};
+  \node[anchor=west] at (288,55) {$q=0$};
+  \foreach \a/\lab in {45/{s(t)},158/{s(t)+z},282/{s(t)+R}}{
+    \draw[axis] (\a,34) -- ++(0,-3);
+    \node[below] at (\a,31) {$\lab$};
+  }
+  \draw[dimension] (45,8) -- (158,8) node[midway,fill=white] {$z$};
+  \foreach \a in {45,158} \draw[guide,line width=.5pt] (\a,4) -- (\a,13);
+}
+
+% 2. An ordered set of times and the prescribed values, not a time series.
+% The two glyphs occupy exactly the same location at a matched reading.
+\sheet{122}{
+  \fill[sand,rounded corners=2pt] (26,86) rectangle (116,103);
+  \draw[axis] (9,94.5) -- (26,94.5) (116,94.5) -- (342,94.5);
+  \node[text=copper] at (71,94.5) {$I$};
+  \node at (71,113) {$v_\pm=1+u_\pm$};
+  \draw[copper,line width=1pt] (26,88) -- (26,101) (116,88) -- (116,101);
+  \draw[sea,line width=1.55pt] (116,94.5) -- (342,94.5);
+  \node at (229,113) {$s_\pm(t)=t,\quad v_\pm(t)=1$};
+  \draw[axis,-{Stealth[length=4pt]}] (342,94.5) -- (352,94.5);
+  \node[anchor=south] at (353,97) {$t$};
+  \foreach \a/\lab in {9/0,177/T,242/{T+d},307/{T+d_*},342/{\tau}}{
+    \draw[axis] (\a,91) -- (\a,98);
+    \node[below] at (\a,89) {$\lab$};
+  }
+  \node at (71,74) {$\int_I u_\pm(t)\,\mathrm{d}t=0$};
+  \foreach \a in {177,242,307} \draw[guide line] (\a,68) -- (\a,7);
+  \foreach \a/\lab in {59/{+\varepsilon},35/0,11/{-\varepsilon}}{
+    \draw[faint,line width=.55pt] (149,\a) -- (328,\a);
+    \node[left] at (145,\a) {$\lab$};
+  }
+  \plusmark{40}{45}\node[right] at (50,45) {$\Theta_{u_+}$};
+  \minusmark{40}{23}\node[right] at (50,23) {$\Theta_{u_-}$};
+  \bothmarks{177}{35}\bothmarks{242}{35}
+  \plusmark{307}{59}\minusmark{307}{11}
+}
+
+% 3. Finite-distance evaluations of the static Airy rescalings.
+% Both panels have L in [1.6,20]. The y ranges are [0.9,1.1] and
+% [-0.65,0.65]. All data in airy-data.tex use untransformed ordinates.
+\sheet{156}{
+  \node[anchor=west] at (4,144) {\textsf{(a)}\quad $H_\beta(z)/H(z)$};
+  \node[anchor=west] at (180,144) {\textsf{(b)}\quad $(H_\beta(z)^3-H(z)^3)/(3z^3)$};
+  \foreach \origin in {29,210}{
+    \begin{scope}[shift={(\origin,0)}]
+      \foreach \t in {2,5,10,15,20}{
+        \draw[axis] ({7.5*(\t-1.6)},38) -- ++(0,-3)
+          node[below,font=\footnotesize] {$\t$};
+      }
+      \draw[axis] (0,124) -- (0,38) -- (138,38);
+      \node at (69,12) {$L=\log(1/z)$};
+    \end{scope}
+  }
+  \foreach \a/\lab in {38/0.9,81/1,124/1.1}{
+    \draw[axis] (29,\a) -- ++(-3,0) node[left,font=\footnotesize] {$\lab$};
+  }
+  \foreach \a/\lab in {48/{-0.5},81/0,114/0.5}{
+    \draw[axis] (210,\a) -- ++(-3,0) node[left,font=\footnotesize] {$\lab$};
+  }
+  \draw[guide line] (29,81) -- (167,81);
+  \draw[guide line] (210,81) -- (348,81);
+  \begin{scope}[shift={(17,-349)},x=7.5pt,y=430pt]
+    \RatioPlus{plus curve}
+    \RatioMinus{minus curve}
+  \end{scope}
+  \begin{scope}[shift={(198,81)},x=7.5pt,y=66pt]
+    \CubicPlus{plus curve}
+    \CubicMinus{minus curve}
+  \end{scope}
+  \foreach \a in {104,285}{
+    \node[text=sea] at (\a,104) {$\beta=+1/2$};
+    \node[text=copper] at (\a,58) {$\beta=-1/2$};
+  }
+}
+\end{document}
