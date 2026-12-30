@@ -17,13 +17,11 @@ imports, not an artificial result or modified statement. See the
 The complete original Challenge (sixteen intentionally unproved obligations)
 is also available at Challenge.lean; the Solution has no such placeholders.
 
-**Verification status:** the sixteen Solution targets all compiled locally,
-matched the frozen statement types, and passed the permitted-axiom audit
-(propext, Classical.choice, Quot.sound). The clean module build and
-per-module import-based LeanChecker records passed locally. The statement
-semantics were independently reviewed. Complete independent protected
-verification is pending; these local records do not establish official CI,
-Palomar registry acceptance, or an independent external theorem review.
+The verification contract compares the frozen statement types and permits only
+the standard axioms propext, Classical.choice and Quot.sound. The official
+CI badge on the repository [README](../README.md) and its linked workflow
+provide the live verification results. The workflow does not constitute
+Palomar registry submission.
 
 The [official CI workflow](../.github/workflows/lean.yml) uses a pinned
 PalomarSubmission workflow and the standard hosted-runner profile, with
