@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Intercept",
+  "solution_module": "Solution.Intercept",
+  "theorem_names": [
+    "ThinFilm.edge_intercept"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

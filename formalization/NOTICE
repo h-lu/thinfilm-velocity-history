@@ -1,0 +1,28 @@
+Velocity history and finite edge data in the critical thin-film equation.
+
+This AI-assisted Lean formalization is distributed under Apache-2.0.
+Existing copyright and attribution notices in third-party adaptations are kept.
+
+Solution/External/Riccati.lean, BoundedSemigroup.lean and DenseLimit.lean adapt
+the upstream OpenAI Math Lean tree (Apache-2.0), immutable commit
+231fff3d84657fd4e36282e32c099d048bbe6b68.
+https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/lean
+Source mapping and adaptation notes: proof-evidence/riccati.tsv and
+proof-evidence/exponential.tsv; license: references/openai-math/LICENSE.
+
+Solution/External/GridSimplex.lean, Tucker.lean and BorsukUlam.lean retain the
+original copyright notice: Copyright (c) 2026 Mario Ullrich. All rights reserved.
+They adapt the Apache-2.0 Lean-ContMeasurements BasicResults sources.
+https://github.com/mario-ullrich/Lean-ContMeasurements/tree/main/BasicResults
+The source-readback digests and local changes are documented in
+proof-evidence/contmeasurements.tsv and the source headers. The included
+references/contmeasurements/LICENSE is standard Apache-2.0 text, not a claim of
+byte identity with an inaccessible upstream license file.
+
+Solution/Space/Primitive.lean acknowledges the endpoint primitive argument
+from https://github.com/h-lu/drr-degenerate-graphic-periods/blob/ea1bd95b09e4c5448e04f33e7c0db773d3019e70/DRR/Primitive.lean.
+License: references/drr/LICENSE.
+
+Lean 4.36.0, Mathlib and other dependencies remain pinned by lean-toolchain,
+lakefile.toml and lake-manifest.json and are not redistributed here. Their
+licenses remain in force.

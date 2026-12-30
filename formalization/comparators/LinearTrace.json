@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.LinearTrace",
+  "solution_module": "Solution.LinearTrace",
+  "theorem_names": [
+    "ThinFilm.linear_trace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

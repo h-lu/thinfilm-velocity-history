@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Prescribed",
+  "solution_module": "Solution.Prescribed",
+  "theorem_names": [
+    "ThinFilm.prescribed_speed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

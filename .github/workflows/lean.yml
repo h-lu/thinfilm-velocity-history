@@ -1,0 +1,74 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'LICENSE-SCOPE.md']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'LICENSE-SCOPE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - config: formalization/comparators/Reference.json
+            metadata: formalization/metadata/Reference/formalization.yaml
+            request: tf0120261230
+          - config: formalization/comparators/GraphBound.json
+            metadata: formalization/metadata/GraphBound/formalization.yaml
+            request: tf0220261230
+          - config: formalization/comparators/FormDomain.json
+            metadata: formalization/metadata/FormDomain/formalization.yaml
+            request: tf0320261230
+          - config: formalization/comparators/Maximal.json
+            metadata: formalization/metadata/Maximal/formalization.yaml
+            request: tf0420261230
+          - config: formalization/comparators/Prescribed.json
+            metadata: formalization/metadata/Prescribed/formalization.yaml
+            request: tf0520261230
+          - config: formalization/comparators/Intercept.json
+            metadata: formalization/metadata/Intercept/formalization.yaml
+            request: tf0620261230
+          - config: formalization/comparators/Coordinates.json
+            metadata: formalization/metadata/Coordinates/formalization.yaml
+            request: tf0720261230
+          - config: formalization/comparators/LinearTrace.json
+            metadata: formalization/metadata/LinearTrace/formalization.yaml
+            request: tf0820261230
+          - config: formalization/comparators/Singular.json
+            metadata: formalization/metadata/Singular/formalization.yaml
+            request: tf0920261230
+          - config: formalization/comparators/History.json
+            metadata: formalization/metadata/History/formalization.yaml
+            request: tf1020261230
+          - config: formalization/comparators/Logarithmic.json
+            metadata: formalization/metadata/Logarithmic/formalization.yaml
+            request: tf1120261230
+          - config: formalization/comparators/Independent.json
+            metadata: formalization/metadata/Independent/formalization.yaml
+            request: tf1220261230
+          - config: formalization/comparators/LocalInverse.json
+            metadata: formalization/metadata/LocalInverse/formalization.yaml
+            request: tf1320261230
+          - config: formalization/comparators/FiniteSampling.json
+            metadata: formalization/metadata/FiniteSampling/formalization.yaml
+            request: tf1420261230
+          - config: formalization/comparators/Redistribution.json
+            metadata: formalization/metadata/Redistribution/formalization.yaml
+            request: tf1520261230
+          - config: formalization/comparators/ContinuousObservations.json
+            metadata: formalization/metadata/ContinuousObservations/formalization.yaml
+            request: tf1620261230
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}

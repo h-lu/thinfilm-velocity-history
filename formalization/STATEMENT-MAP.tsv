@@ -1,0 +1,17 @@
+target	paper_result	frozen_Challenge_lines	solution_file	solution_type_lines	local_type_sha256	ci_group
+ThinFilm.reference_wave	§2.1, (1.3), (2.1), scale shift	65–77	Solution/Reference.lean	94–105	88a871cc65c007b642389a7a5b74ac34c2549c765acff9710e1833ab9ff57fa9	Reference
+ThinFilm.graph_bound	Lemma 2.1, (2.11)	140–142	Solution/GraphBound.lean	28–29	924d3284075a221661e3853d413efa139aa188a41ef168b4a4ddf0c47e4da311	GraphBound
+ThinFilm.form_domain	§2.2, (2.4), (2.6)–(2.9)	151–166	Solution/FormDomain.lean	15–29	df1b53c58d487744e8c262c3469bc490c1392cb25012c16cef4bb4e2e81d5c01	FormDomain
+ThinFilm.maximal_regularity	Lemma 3.2	279–290	Solution/Maximal.lean	79–89	2103e9696ab211de671f5f2349280853b70431b90675aaa20444fd5ad255d516	Maximal
+ThinFilm.prescribed_speed	Proposition 3.3, (3.6)–(3.7)	440–441	Solution/Prescribed.lean	35–35	aa9e86ed9720326760cd5695bfcfd97b8c81df9e095e8c57fc84724dc6f2f92b	Prescribed
+ThinFilm.edge_intercept	Proposition 4.1, (4.1)	495–497	Solution/Intercept.lean	54–55	0f790e845d49c1e20340c78a9df3bc678da44bbbdab9e548ac5cf18830e93559	Intercept
+ThinFilm.coordinate_fidelity	Representation of (2.4), (3.2), Proposition 4.1	511–523	Solution/Coordinates.lean	18–29	a7b2cd85ee899df50ae26258b3c1e7ec6a2c29dab7cededad2dd7187426a5c26	Coordinates
+ThinFilm.linear_trace	Lemma 4.2, (4.6)–(4.7)	543–544	Solution/LinearTrace.lean	63–63	a5f1778217e8173d13ab6cca702819d928b6e0163de30cd85e846483e0637c17	LinearTrace
+ThinFilm.singular_input	Lemma 5.1, (5.3), also (2.10)	594–595	Solution/Singular.lean	49–49	2a00c772c6cc080cb7aba64fcc7e7e65756ea9a2f29836aa5ae90b9af9bc3ce4	Singular
+ThinFilm.history_response	Proposition 5.2, (5.4)–(5.6)	635–639	Solution/History.lean	29–32	f03c49a51179beed875053741fed32754b732077783f848254ae00996a3895b7	History
+ThinFilm.logarithmic_singularity	Lemma 5.3	642–646	Solution/Logarithmic.lean	47–50	2dad942c3a65a23bdbff0b62d8d5556f56ee3300db61aaded7e7d52d6581f7e8	Logarithmic
+ThinFilm.independent_translates	§1, proof of Proposition 6.1	655–661	Solution/Independent.lean	44–49	afc9328c5f36537cc81a22b0fb52fbba08efbfa31019765deedb2508671ca2cf	Independent
+ThinFilm.local_inverse	Proposition 6.1, (6.1)	685–688	Solution/LocalInverse.lean	17–19	e00bf0c838ac0ce80e648bfbccb742c7c2a1d2a556d0758a600cb08a5969004c	LocalInverse
+ThinFilm.finite_sampling	Theorem 1.1, (1.5)–(1.7)	719–734	Solution/FiniteSampling.lean	20–34	ea9e7d9f6a8be1cbbfb7c92a8d843e29f76076a0bb137f905ebd1c1717944649	FiniteSampling
+ThinFilm.terminal_redistribution	Discussion after Theorem 1.1	738–747	Solution/Redistribution.lean	57–65	d633d7a80e50133ad9a5395eed55e34a5a5402af035856a61381117f1baca48f	Redistribution
+ThinFilm.continuous_observations	Corollary 6.2	756–771	Solution/ContinuousObservations.lean	20–34	4f237d8d6d93d209743a1ef6a29d778ff7693d9bdbe31217d53dad3c992cb7de	ContinuousObservations

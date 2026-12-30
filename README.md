@@ -24,3 +24,10 @@ The leading near-edge behavior is already fixed by the current speed.
 The result concerns the first correction: its dependence on past speed
 varies with the time at which it is measured. That is why agreeing at a
 finite list of times does not force agreement at the next one.
+
+## Lean formalization
+
+[Lean source, theorem correspondence, provenance and verification instructions](formalization/README.md).
+All sixteen selected statements have closed local Lean proofs and exact
+statement/type and permitted-axiom checks. Official independent CI is pending;
+no official acceptance or Palomar registry inclusion is claimed.

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Independent",
+  "solution_module": "Solution.Independent",
+  "theorem_names": [
+    "ThinFilm.independent_translates"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

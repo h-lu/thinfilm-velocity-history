@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Redistribution",
+  "solution_module": "Solution.Redistribution",
+  "theorem_names": [
+    "ThinFilm.terminal_redistribution"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

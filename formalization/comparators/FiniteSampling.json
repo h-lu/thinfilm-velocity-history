@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.FiniteSampling",
+  "solution_module": "Solution.FiniteSampling",
+  "theorem_names": [
+    "ThinFilm.finite_sampling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

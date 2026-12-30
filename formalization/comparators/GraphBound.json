@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.GraphBound",
+  "solution_module": "Solution.GraphBound",
+  "theorem_names": [
+    "ThinFilm.graph_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

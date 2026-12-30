@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.ContinuousObservations",
+  "solution_module": "Solution.ContinuousObservations",
+  "theorem_names": [
+    "ThinFilm.continuous_observations"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

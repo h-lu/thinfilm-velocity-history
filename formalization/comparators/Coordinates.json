@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Coordinates",
+  "solution_module": "Solution.Coordinates",
+  "theorem_names": [
+    "ThinFilm.coordinate_fidelity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

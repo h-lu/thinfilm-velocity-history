@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Reference",
+  "solution_module": "Solution.Reference",
+  "theorem_names": [
+    "ThinFilm.reference_wave"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

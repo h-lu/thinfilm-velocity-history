@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Maximal",
+  "solution_module": "Solution.Maximal",
+  "theorem_names": [
+    "ThinFilm.maximal_regularity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

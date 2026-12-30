@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Logarithmic",
+  "solution_module": "Solution.Logarithmic",
+  "theorem_names": [
+    "ThinFilm.logarithmic_singularity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

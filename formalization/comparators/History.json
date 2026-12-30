@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.History",
+  "solution_module": "Solution.History",
+  "theorem_names": [
+    "ThinFilm.history_response"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

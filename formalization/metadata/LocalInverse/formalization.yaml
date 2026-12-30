@@ -1,0 +1,63 @@
+version: v0.4
+project:
+  name: Velocity history and finite edge data in the critical thin-film equation
+  description: Lean formalization of the sixteen selected mathematical statements
+    in the preserved paper; local proof-side compilation, exact type comparison and
+    permitted axioms audit completed. Independent protected CI pending.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+sources:
+- title: Velocity history and finite edge data in the critical thin-film equation
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  id: https://github.com/h-lu/thinfilm-velocity-history/blob/857066c7cc808b3f66143d5f77afb41cb434b103/edge-memory.pdf
+  location: Theorem 1.1, Sections 2–6, Corollary 6.2
+  note: Published paper at immutable revision 857066c7cc808b3f66143d5f77afb41cb434b103;
+    PDF SHA-256 f75d782b61cff54b897f97cdd59cd124a5b6b03949b82b88aa208b8dedea37b9.
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35K65
+  - 35K35
+  - 35R30
+  - 76A20
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0, Mathlib pinned to fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  notes: AI-assisted statement transcription and proof development; local exact type
+    and axiom audit; independently reviewed statement semantics.
+review:
+  status: Local exact proof replay complete; official independent verification pending.
+  notes: No official Comparator, independent-kernel acceptance or registry inclusion
+    is asserted.
+status:
+  scope: Selected mathematical statements. Challenge placeholders are intentional;
+    the Solution declarations are proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Local Lean compilation and exact type and permitted-axiom audit completed;
+    official protected independent verification pending.
+  main_results:
+  - declaration: ThinFilm.local_inverse
+    file: Solution/LocalInverse.lean
+    sorry_count: 0
+    comparator_config: comparators/LocalInverse.json
+alignment:
+  namespace: ThinFilm
+  statements:
+  - source: Proposition 6.1, (6.1)
+    lean: ThinFilm.local_inverse
+    module: Solution.LocalInverse
+    status: proved

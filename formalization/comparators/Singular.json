@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Singular",
+  "solution_module": "Solution.Singular",
+  "theorem_names": [
+    "ThinFilm.singular_input"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

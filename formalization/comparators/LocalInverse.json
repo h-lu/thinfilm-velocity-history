@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.LocalInverse",
+  "solution_module": "Solution.LocalInverse",
+  "theorem_names": [
+    "ThinFilm.local_inverse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

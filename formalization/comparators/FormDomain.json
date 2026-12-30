@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.FormDomain",
+  "solution_module": "Solution.FormDomain",
+  "theorem_names": [
+    "ThinFilm.form_domain"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
