@@ -1,5 +1,9 @@
 # Velocity history in the critical thin-film equation
 
+[![Lean formal verification](https://github.com/h-lu/thinfilm-velocity-history/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/thinfilm-velocity-history/actions/runs/52650342784)
+
+**Formalization scope:** Theorem 1.1, Corollary 6.2 and 14 related results listed in the theorem correspondence table below: 16/16 selected targets passed official verification. [official run](https://github.com/h-lu/thinfilm-velocity-history/actions/runs/52650342784).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Read the paper (PDF)](edge-memory.pdf) · [Download the LaTeX and reproduction package](edge-memory-source.zip)
@@ -27,7 +31,7 @@ finite list of times does not force agreement at the next one.
 
 ## Lean formalization
 
-[![Lean formal verification](https://github.com/h-lu/thinfilm-velocity-history/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/thinfilm-velocity-history/actions/workflows/lean.yml?query=branch%3Amain)
+
 
 [Lean source, theorem correspondence, provenance and verification instructions](formalization/README.md).
 The formalization covers these sixteen selected results (Lean 4.36.0), including the paper's principal theorem and continuous-observation corollary:
